@@ -32,5 +32,7 @@
       "url": "https://arxiv.org/abs/2610.36261"
     }
   ],
-  "scope": "[Deng, Schneider and Sivan, NeurIPS 2019, §4.2, p. 8, Conjecture 10](https://proceedings.neurips.cc/paper_files/paper/2019/file/8b6dd7db9af49e67306feb59a8bdc52c-Paper.pdf#page=8). Negative answer. In a 14 × 5 game the control supremum is 1, but paths from zero or from P to λP (λ ≥ 1) using response A at most once earn at most 20/21 on average. Both distinct-region templates fail, even allowing ties and arbitrary row mixtures. This does not disprove a step bound without distinctness or settle general computability. No priority claim."
+  "scope": "[Deng, Schneider and Sivan, NeurIPS 2019, §4.2, p. 8, Conjecture 10](https://proceedings.neurips.cc/paper_files/paper/2019/file/8b6dd7db9af49e67306feb59a8bdc52c-Paper.pdf#page=8). Negative answer. In a 14 × 5 game the control supremum is 1, but paths from zero or from P to λP (λ ≥ 1) using response A at most once earn at most 20/21 on average. Both distinct-region templates fail, even allowing ties and arbitrary row mixtures. This does not disprove a step bound without distinctness or settle general computability. No priority claim.",
+  "doi": "10.5281/zenodo.25745211",
+  "zenodoDoi": "10.5281/zenodo.25745211"
 }

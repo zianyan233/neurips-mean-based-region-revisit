@@ -1,5 +1,7 @@
 # Why optimal play against a mean-based learner can require a return to the same region
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25745211)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 [Deng, Schneider and Sivan, NeurIPS 2019, §4.2, p. 8, Conjecture 10](https://proceedings.neurips.cc/paper_files/paper/2019/file/8b6dd7db9af49e67306feb59a8bdc52c-Paper.pdf#page=8). Negative answer. In a 14 × 5 game the control supremum is 1, but paths from zero or from P to λP (λ ≥ 1) using response A at most once earn at most 20/21 on average. Both distinct-region templates fail, even allowing ties and arbitrary row mixtures. This does not disprove a step bound without distinctness or settle general computability. No priority claim.
