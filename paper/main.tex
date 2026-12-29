@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.35in}
+\setlength{\oddsidemargin}{.075in}
+\setlength{\textheight}{9.2in}
+\setlength{\topmargin}{-.7in}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\title{Why optimal play against a mean-based learner\\can require a return to the same region}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Deng, Schneider and Sivan conjectured that optimal control against
+a mean-based learner can be certified by a short path in distinct
+response regions, either from the origin or returning to a multiple
+of its starting point. We give a $14\times5$ game of value one in
+which both classes have value at most $20/21$. In fact the bound
+applies whenever one designated response occurs at most once.
+A value-one cycle must split two transfers carrying that response:
+combining them makes both of the other productive responses unavailable.
+The separation persists under small perturbations of both payoff matrices.
+\end{abstract}
+
+\section{The proposed certificates}
+Consider the control problem of Deng, Schneider and Sivan
+\cite[\S4.2, pp.~7--8]{dss}. The state $P\in\R^N$ records the
+learner's cumulative payoffs for its $N$ columns. A segment with
+nonnegative row masses $w_r$ takes time $\sum_r w_r$ and adds
+$\sum_r w_r L_r$ to $P$, where $L_r$ is row $r$ of the learner
+matrix. Dividing masses by duration gives the optimizer's mixture;
+zero-duration segments can be deleted. Each segment has a label
+$i$ such that both endpoints lie in
+\[
+ S_i=\{P:P_i=\max_j P_j\}.
+\]
+The same holds throughout by convexity. The optimizer can choose
+among eligible labels and earns $\sum_r w_r O_{ri}$ for optimizer
+matrix $O$. A path consists of finitely many segments of positive
+total duration. Its value is total reward divided by duration.
+Scaling all states and times by the same positive factor preserves
+value, so this includes the unit-time formulation. Write $U^*$ for
+the supremum from $P=0$.
+
+\textbf{Conjecture 10} of \cite[p.~8]{dss}, numbered 11 in
+\cite[p.~9]{long}, proposes that $U^*$ is achieved either by a path
+from zero or by a path from some $P$ to $\lambda P$ for $\lambda\ge1$,
+in each case with \emph{at most $N$ steps (in distinct regions)}.
+Regions refer to the selected responses used in computing the reward.
+The return test may be taken in the paper's reduced coordinates
+$P_j-P_N$, so a common shift is immaterial.
+
+\begin{theorem}\label{main}
+There is a game satisfying the assumptions of \cite{dss} with five
+learner actions and $U^*=1$. Every path of either endpoint type
+that uses label $A$ at most once has value at most $20/21$, with
+no restriction on the number of other segments.
+\end{theorem}
+
+Thus the conjecture is false. This refutes distinctness, not a
+bound of $N$ alone: our value-one return has four segments. We do
+not settle the separate computability problem posed after the
+conjecture. The claim concerns the control value, not an exact
+finite-round payoff against a particular learning algorithm.
+
+\section{Four transfers}
+Use columns $A,B,C,D,E$ and write $e_j$ for a unit vector.
+Each displayed row pays the optimizer one at its indicated label
+and zero elsewhere. Ten further rows with learner vectors $\pm e_j$
+pay the optimizer zero everywhere.
+\[
+\begin{array}{c|c|c|c}
+ r& L_r &\text{paying label}&\text{shortfall transfer at that label}\\ \hline
+ X & e_D-e_C & A & D\longrightarrow C\\
+ U & e_C-e_E & B & C\longrightarrow E\\
+ Y & e_E-e_B & A & E\longrightarrow B\\
+ V & e_B-e_D & C & B\longrightarrow D
+\end{array}
+\]
+All payoffs lie in $[-1,1]$. Each column is uniquely best on its
+positive unit row, so no mixture of other columns weakly dominates
+it. The signed unit rows positively span $\R^5$. Even strictly positive
+coefficients on all rows can be arranged by adding cancelling pairs
+and equal mass on the four displayed rows.
+
+Use shortfalls $d_j=\max_k P_k-P_j$. They are nonnegative and
+the label has shortfall zero at both ends. On a segment labeled $i$,
+\begin{equation}\label{update}
+ d'_j-d_j=\sum_r w_r(L_{ri}-L_{rj}).
+\end{equation}
+Conversely these equations with nonnegative endpoints and zero
+$i$-coordinates realize a valid segment starting from any representative
+of $d$: after the update, column $i$ still leads. An origin path
+starts with zero shortfalls; a return has $d^{\rm end}=\lambda d^{\rm start}$.
+In either case every shortfall has nonnegative net change.
+
+Starting at $P=0$, play $-e_D$ for unit time with label $A$.
+Repeat this circuit, with every segment of duration one.
+Nodes show shortfalls and arcs show row and label:
+\[
+ e_D \xrightarrow{X,A} e_C \xrightarrow{U,B} e_E
+       \xrightarrow{Y,A} e_B \xrightarrow{V,C} e_D .
+\]
+The paying label has zero learner payoff in its row, so
+\eqref{update} subtracts that row. Each label is eligible at both
+ends. The learner increments sum to zero even before reduction.
+After $n$ circuits the average is $4n/(4n+1)$; the upper bound one
+is immediate. The seed matters: at zero any positive mass confined
+to paying rows for a single label would make at least one shortfall
+negative. Thus no finite origin path attains one.
+
+\paragraph{Checking ties.}
+It would not be valid to merge the first two transfers just because
+$A$ stays a leader: the second earns nothing under that label.
+Nor is the lower bound an artifact of long ties. For each segment
+labeled $i$, first raise $P_i$ by $\epsilon>0$ on the positive unit
+row, then play the segment, then undo the raise on the negative
+unit row. Use label $i$ throughout these three steps. Their interiors
+have a unique leader, since the original segment kept $i$ on top.
+This works also for the seed. At fixed $n$ the added time tends to
+zero with the original junction states unchanged.
+
+\section{The cost of using the hub once}
+Call mass at the four paying row-label pairs good, and all other
+mass bad. Write $x,b,y,c$ for good masses in table order and $h$
+for bad mass. Put $G=x+b+y+c$, $T=G+h$. We use the same notation
+locally for subpaths. By \eqref{update}, the net changes on
+coordinates $(B,C,D,E)$ are
+\begin{equation}\label{net}
+ (y-c,\ x-b,\ c-x,\ b-y)+\xi,\qquad |\xi_j|\le 2h .
+\end{equation}
+A wrong label on a transfer row is charged as bad even when the
+label ties with the paying one.
+
+\begin{lemma}\label{gate}
+If at most one segment is labeled $A$, then
+$\min(x,b,y,c)\le 2h$.
+\end{lemma}
+\begin{proof}
+Without $A$ there is no $x$ or $y$. Otherwise split the path
+immediately before and after its unique $A$ segment. This segment
+contains all $x$ and $y$ and none of the good mass $b,c$.
+
+If the suffix contains any $B$ or $C$ label, stop at the beginning
+of the first such segment. For $B$, its shortfall is now zero.
+Since the beginning of the $A$ segment, $y$ has been added to this
+coordinate, and no good mass has removed any. Nonnegativity at
+the beginning and the error bound in \eqref{net} give $y\le2h$.
+For $C$ the same argument gives $x\le2h$.
+
+Otherwise all $b,c$ occur in the prefix. If neither label occurs
+there we are done. If the first of the two labels is $B$, its
+shortfall starts at zero there. From that point to the end of the
+prefix all $c$ is spent from this coordinate and no $y$ is added.
+The final shortfall of the prefix is nonnegative, so $c\le2h$.
+If $C$ comes first, $b\le2h$ instead.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For either endpoint condition, nonnegative net change in
+\eqref{net} gives, in cyclic order,
+\[
+ b\le x+2h,\qquad y\le b+2h,\qquad
+ c\le y+2h,\qquad x\le c+2h .
+\]
+Starting at the small mass of Lemma~\ref{gate}, the four successive
+bounds are $2h,4h,6h,8h$. Thus $G\le20h$, giving $G/T\le20/21$.
+No compactness of starting points or bound on $\lambda$ is needed.
+The circuit proves the other assertion.
+\end{proof}
+
+\begin{corollary}
+Among limits of normalized row-label masses from origin paths,
+the unique optimizer of value one is the uniform distribution on
+the four paying pairs. It does not belong to the closed convex
+hull of the distributions from the conjectured certificates.
+\end{corollary}
+\begin{proof}
+In a maximizing sequence $h/T\to0$, so the four cyclic inequalities
+force equality of the four limiting frequencies. The circuit realizes
+that limit. The separating inequality $G/T\le20/21$ is linear in
+normalized masses and survives convexification and closure.
+\end{proof}
+
+\section{Stability of the counterexample}
+
+\begin{theorem}
+Perturb each entry of either matrix by at most $\eta$, where
+$0\le\eta<1/167$, keeping payoffs in $[-1,1]$. The perturbed game
+still satisfies the assumptions. Its control value is at least
+$1-6\eta$, while the certificates of Theorem~\ref{main} have
+value at most $(20+41\eta)/21$.
+\end{theorem}
+\begin{proof}
+The positive unit rows still give strict best replies. The convex
+hull of the ten perturbed unit rows contains the $\ell_1$ ball
+of radius $1-5\eta$ about zero. Indeed, in any direction $z$ one
+of these rows has scalar product at least
+$\|z\|_\infty-\eta\|z\|_1\ge(1-5\eta)\|z\|_\infty$.
+Separation from the compact convex hull would contradict this
+support bound. This also proves positive spanning.
+
+For every original unit step in the seed and circuit, use its
+perturbed row for one unit of mass and correct the learner vector
+with additional mass $q=5\eta/(1-5\eta)$ on perturbed unit rows.
+The required correction has $\ell_1$ norm at most $5\eta$, so
+the hull inclusion suffices (no correction if $\eta=0$).
+Use the resulting mixture as \emph{one} segment of duration $1+q$,
+not sequential steps. It has exactly the original endpoints.
+Each circuit step now earns at least $1-\eta-q\eta$; division by
+$1+q$ gives $1-6\eta$. The one-time seed vanishes in the limit.
+
+For the upper bound keep the original classification of good mass.
+On any subpath of duration $t$ and bad mass $h'$ the error in
+\eqref{net} is at most $2(h'+\eta t)$ per coordinate, by the two
+entries in each difference. Thus both the gate argument and the
+cyclic inequalities use the common budget $h+\eta T$ instead of $h$.
+Consequently $G\le20(h+\eta T)$. The optimizer's average is at most
+$G/T+\eta\le(20+41\eta)/21$, strictly below $1-6\eta$.
+\end{proof}
+
+\section{Comparison and verification}
+Deng, Schneider and Sivan \cite{dss,long} use homogeneity to repeat
+an offset return. We use that operation only for the lower bound.
+The obstruction is an ordering constraint on two transfers with a
+shared label. Arunachaleswaran, Collina and Schneider
+\cite[full version, Lemmas 5.7--5.9]{acs} study profiles of
+trajectories and spirals. Their short primitive-path argument in
+the two-row, three-column setting uses boundary rays. Our balanced
+circuit revisits a response without returning to the same shortfall
+ray at the two starts of that response.
+
+Assos, Dagan and Daskalakis \cite[pp.~8--9]{add} also use
+differences of unit vectors in a graph construction. There a discrete
+best response follows vertices of a Hamiltonian cycle with specified
+tie breaking. Here rows move \emph{shortfalls}, the paying response
+is neither endpoint of the transfer, and the upper bound permits
+fractional mixtures, endogenous labels on ties and arbitrary return
+scales. Discrete finite-horizon hardness, including results allowing
+mixed output \cite{sv}, does not give this geometric separation.
+We make no priority claim.
+
+The companion \texttt{Key.lean} uses real row masses and checks the
+concrete game, strict witnesses, spanning, duration accounting,
+the error estimate, the gate and charging arguments, the circuit,
+the supremum and the two-case exclusion (\texttt{refutation}).
+\texttt{Restricted} is the disjunction of an $A$-free path and
+two $A$-free paths separated by one $A$ segment. The coordinate
+translation, scaling, interpretation of distinct labels, strict
+interior approximation, profile corollary and perturbation theorem
+are on paper. The file does not formalize a repeated-game reduction.
+With prebuilt Mathlib on \texttt{LEAN\_PATH}, run \texttt{sh verify.sh}
+using Lean 4.36.0.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{dss} Y. Deng, J. Schneider and B. Sivan.
+\href{https://proceedings.neurips.cc/paper_files/paper/2019/file/8b6dd7db9af49e67306feb59a8bdc52c-Paper.pdf\#page=8}{Strategizing against No-regret Learners}.
+\emph{Advances in Neural Information Processing Systems} 32
+(2019), 1577--1585. Conjecture 10, printed p.~8.
+\bibitem{long} Y. Deng, J. Schneider and B. Sivan.
+\href{https://arxiv.org/pdf/1909.13861v2\#page=9}{Strategizing against No-regret Learners}.
+arXiv:1909.13861v2 (2025), Conjecture 11.
+\bibitem{acs} E. R. Arunachaleswaran, N. Collina and J. Schneider.
+\href{https://doi.org/10.1145/3670865.3673517}{Pareto-Optimal Algorithms for Learning in Games}.
+ACM EC (2024), 490--510.
+\href{https://arxiv.org/pdf/2402.09549\#page=21}{Full version, \S5.2}.
+\bibitem{add} A. Assos, Y. Dagan and C. Daskalakis.
+\href{https://proceedings.neurips.cc/paper_files/paper/2024/file/4476dd7320e0eba63961990d73525064-Paper-Conference.pdf\#page=8}{Maximizing utility in multi-agent environments by anticipating the behavior of other learners}.
+\emph{Advances in Neural Information Processing Systems} 37 (2024).
+\bibitem{sv} Y. Su and E.-V. Vlatakis-Gkaragkounis.
+\href{https://arxiv.org/abs/2610.36261}{The Complexity of Strategizing Against No-Regret Learners: Pure When It Is Easy, Hard Even When Mixed}.
+arXiv:2610.36261 (2026).
+\end{thebibliography}
+\end{document}

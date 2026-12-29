@@ -1,0 +1,14 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Revisit.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revisit.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revisit.spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revisit.Mix.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revisit.Mix.noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revisit.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revisit.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revisit.circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revisit.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revisit.value_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revisit.short_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
